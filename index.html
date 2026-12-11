@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Performance Analyzer - academic result tracking and improvement suggestions.">
+  <title>Student Performance Analyzer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>Student Analyzer</strong><span>ACADEMIC DASHBOARD</span></div>
+      </div>
+      <nav>
+        <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a class="nav-link" href="#students">♙ <span>Students</span></a>
+        <a class="nav-link" href="#add-student">＋ <span>Add Student</span></a>
+        <a class="nav-link" href="#analysis">▤ <span>Class Analysis</span></a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-dot"></span>
+        <div><strong>Local project</strong><p>Your records are saved in this browser.</p></div>
+      </div>
+      <div class="sidebar-footer">VTU 2025 Scheme · ECE</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">ACADEMIC OVERVIEW</p><h1>Student Performance Analyzer</h1></div>
+        <div class="topbar-right"><span class="status-pill"><i></i> Local workspace</span><div class="avatar">SA</div></div>
+      </header>
+
+      <section id="dashboard" class="welcome-row">
+        <div><h2>Dashboard</h2><p>Track student results, identify learning gaps and review class performance.</p></div>
+        <a class="primary-button" href="#add-student">＋ Add student</a>
+      </section>
+
+      <section class="stats-grid" aria-label="Summary statistics">
+        <article class="stat-card"><div class="stat-top"><span>Total students</span><span class="stat-icon blue">♙</span></div><strong id="totalStudents">0</strong><small>Records in this browser</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Class average</span><span class="stat-icon purple">％</span></div><strong id="classAverage">0.00%</strong><small>Across all subjects</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Top performer</span><span class="stat-icon green">★</span></div><strong id="topPerformer">—</strong><small id="topAverage">Add a student to begin</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Needs attention</span><span class="stat-icon orange">!</span></div><strong id="needsAttention">0</strong><small>Students below 60% average</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel" id="add-student">
+          <div class="panel-heading"><div><p class="eyebrow">NEW RECORD</p><h2>Add student details</h2></div><span class="step-tag">01 / INPUT</span></div>
+          <form id="studentForm">
+            <div class="form-grid">
+              <label>Student ID<input id="studentId" required maxlength="19" placeholder="e.g. 101"></label>
+              <label>Student name<input id="studentName" required maxlength="49" placeholder="Enter full name"></label>
+            </div>
+            <div class="section-label">SUBJECT MARKS <span>Maximum 100 marks each</span></div>
+            <div class="marks-grid" id="marksFields"></div>
+            <div class="form-actions"><p id="formMessage" class="form-message" aria-live="polite">All fields are required.</p><button class="primary-button" type="submit">Save student record <span>→</span></button></div>
+          </form>
+        </article>
+
+        <article class="panel insight-panel" id="analysis">
+          <div class="panel-heading"><div><p class="eyebrow">CLASS INSIGHTS</p><h2>Subject averages</h2></div><span class="step-tag">02 / ANALYSIS</span></div>
+          <p class="muted">Average marks across all students for each subject.</p>
+          <div id="subjectAverages" class="subject-bars"><div class="empty-state">Add student records to see class insights.</div></div>
+          <div class="insight-footer"><span class="legend-dot"></span> Class average by subject</div>
+        </article>
+      </section>
+
+      <section class="panel students-panel" id="students">
+        <div class="panel-heading students-heading"><div><p class="eyebrow">RECORD MANAGEMENT</p><h2>Student records</h2></div><div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by name or ID"></div></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>STUDENT</th><th>ID</th><th>TOTAL</th><th>AVERAGE</th><th>GRADE</th><th>STATUS</th><th>ACTION</th></tr></thead>
+          <tbody id="studentTable"><tr><td colspan="7" class="table-empty">No student records yet. Add your first student above.</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <footer class="page-footer"><span>Student Performance Analyzer</span><span>Demonstration grading rules · Not official VTU grading</span></footer>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

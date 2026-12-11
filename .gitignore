@@ -1,0 +1,13 @@
+# Compiled programs
+*.exe
+*.out
+StudentPerformanceAnalyzer
+
+# Editor / operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log

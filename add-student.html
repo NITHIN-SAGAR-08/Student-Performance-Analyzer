@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Performance Analyzer - Add student details.">
+  <title>Add Student | Student Performance Analyzer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div><strong>Student Analyzer</strong><span>ACADEMIC DASHBOARD</span></div>
+      </div>
+      <nav>
+        <a class="nav-link" href="index.html"><span aria-hidden="true">▦</span> <span>Dashboard</span></a>
+        <a class="nav-link" href="students.html"><span aria-hidden="true">♙</span> <span>Students</span></a>
+        <a class="nav-link active" href="add-student.html"><span aria-hidden="true">＋</span> <span>Add Student</span></a>
+        <a class="nav-link" href="analysis.html"><span aria-hidden="true">▤</span> <span>Class Analysis</span></a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-dot"></span>
+        <div><strong>Local project</strong><p>Your records are saved in this browser.</p></div>
+      </div>
+      <div class="sidebar-footer">VTU 2025 Scheme · ECE</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">NEW RECORD</p><h1>Add Student</h1></div>
+        <div class="topbar-right">
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch color theme">
+            <span id="themeIcon" aria-hidden="true">☾</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+          <span class="status-pill"><i></i> Local workspace</span>
+          <div class="avatar">SA</div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div><h2>Enter Marks</h2><p>Add a new student ID, full name, and subject scores out of 100.</p></div>
+        <a class="primary-button" href="students.html">View students →</a>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">STUDENT FORM</p><h2>Add student details</h2></div><span class="step-tag">01 / INPUT</span></div>
+        <form id="studentForm">
+          <div class="form-grid">
+            <label>Student ID<input id="studentId" type="text" required maxlength="19" placeholder="e.g. 101"></label>
+            <label>Student name<input id="studentName" type="text" required maxlength="49" placeholder="Enter full name"></label>
+          </div>
+          <div class="section-label">SUBJECT MARKS <span>Maximum 100 marks each</span></div>
+          <div class="marks-grid" id="marksFields"></div>
+          <div class="form-actions">
+            <p id="formMessage" class="form-message" aria-live="polite">All fields are required.</p>
+            <button class="primary-button" type="submit">Save student record <span>→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="page-footer"><span>Student Performance Analyzer</span><span>Demonstration grading rules · Not official VTU grading</span></footer>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
